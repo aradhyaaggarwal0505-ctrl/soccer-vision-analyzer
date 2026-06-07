@@ -1,0 +1,27 @@
+# Soccer Vision Analyzer – Configuration
+# Copy this file and edit values to match your setup.
+
+model:
+  id: "football-players-detection/12"   # Roboflow model workspace/version
+  confidence: 0.40                       # detection threshold (0–1)
+
+classes:
+  ball:    0    # class index for the ball in your model
+  player:  [1, 2]  # class indices for players / goalkeepers
+
+tracking:
+  trail_length: 40      # frames to keep in motion trail
+  lost_track_buffer: 60 # ByteTrack: frames before a track is dropped
+
+pitch:
+  width_metres: 105.0   # standard FIFA pitch width
+  width_pixels: 1280    # pixel width of the pitch in your video (calibrate this)
+
+zones:
+  rows: 2
+  cols: 3
+
+output:
+  font_scale: 0.7
+  hud_enabled: true
+  zone_overlay_alpha: 0.35
